@@ -1,0 +1,23 @@
+services:
+  hub:
+    build:
+      context: .
+      dockerfile: Dockerfile.hub
+    ports:
+      - "${API_PORT:-3000}:3000"
+      - "${WS_PORT:-9090}:9090"
+    env_file: .env
+    restart: unless-stopped
+
+  worker:
+    build:
+      context: .
+      dockerfile: Dockerfile.worker
+    env_file: .env
+    environment:
+      HUB_WS_URL: ws://hub:9090
+    volumes:
+      - ${CLAUDE_WORKING_DIR:-/home/dev/work}:/workspace
+    depends_on:
+      - hub
+    restart: unless-stopped

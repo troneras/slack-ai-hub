@@ -1,0 +1,11 @@
+FROM node:20-alpine
+
+WORKDIR /app
+
+COPY package.json package-lock.json* ./
+RUN npm ci --omit=dev
+
+COPY src/shared/ src/shared/
+COPY src/worker/ src/worker/
+
+CMD ["node", "src/worker/index.js"]

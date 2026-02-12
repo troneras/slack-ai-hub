@@ -1,0 +1,24 @@
+{
+  "name": "slack-ai-hub",
+  "version": "1.0.0",
+  "description": "Slack AI assistant hub routing to Claude Code / Codex worker environments",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "hub": "node src/hub/app.js",
+    "worker": "node src/worker/index.js",
+    "dev:hub": "node --watch src/hub/app.js",
+    "dev:worker": "node --watch src/worker/index.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/claude-agent-sdk": "^0.1.0",
+    "@slack/bolt": "^4.1.0",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.1",
+    "uuid": "^11.0.3",
+    "ws": "^8.18.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
